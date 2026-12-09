@@ -61,15 +61,6 @@ gdal_build_gdalraster <- function(
 
   lib <- resolve_gdalraster_lib(lib = lib, isolated = isolated, user_lib = user_lib)
   package_dir <- file.path(lib, "gdalraster")
-  if ("gdalraster" %in% loadedNamespaces()) {
-    cli::cli_abort(
-      c(
-        "Cannot replace {.pkg gdalraster} while it is loaded.",
-        "i" = "Restart R, load only {.pkg gdalraster.windows}, and retry."
-      ),
-      call = rlang::caller_env()
-    )
-  }
   if (dir.exists(package_dir) && !isTRUE(force)) {
     if (rlang::is_interactive()) {
       replace <- utils::askYesNo(
@@ -175,11 +166,16 @@ gdal_build_gdalraster <- function(
     build_manifest_path(staged_package)
   )
 
-  replace_package_tree(staged_package, package_dir)
+  replace_package_tree(
+    staged_package,
+    package_dir,
+    call = rlang::caller_env()
+  )
   if (isTRUE(enable_python)) {
     gdal_enable_python(lib = lib, quiet = TRUE)
   }
 
+  cli_warn_after_package_replace(package_dir)
   cli::cli_alert_success("Installed self-contained {.pkg gdalraster} at {.path {package_dir}}.")
   invisible(lib)
 }
@@ -313,19 +309,15 @@ vendor_gdalraster <- function(package_dir, gdal_home) {
 
 #' @keywords internal
 #' @noRd
-replace_package_tree <- function(staged_package, package_dir) {
-  backup <- paste0(package_dir, ".previous-", Sys.getpid())
-  unlink(backup, recursive = TRUE, force = TRUE)
+replace_package_tree <- function(staged_package, package_dir, call = rlang::caller_env()) {
+  cleanup_stale_packages(package_dir)
+  backup <- stale_package_dir(package_dir)
 
   had_existing <- dir.exists(package_dir)
   if (had_existing && !isTRUE(suppressWarnings(file.rename(package_dir, backup)))) {
     cli::cli_abort(
-      c(
-        "Could not replace {.pkg gdalraster}; its package directory is locked.",
-        "i" = "Close sessions using {.pkg gdalraster} and retry.",
-        "i" = "The existing package was left unchanged."
-      ),
-      call = rlang::caller_env()
+      package_replace_failure_lines(package_dir),
+      call = call
     )
   }
 
@@ -335,11 +327,14 @@ replace_package_tree <- function(staged_package, package_dir) {
       suppressWarnings(file.rename(backup, package_dir))
     }
     cli::cli_abort(
-      "Could not move the staged {.pkg gdalraster} package into {.path {dirname(package_dir)}}.",
-      call = rlang::caller_env()
+      c(
+        "Could not move the staged {.pkg gdalraster} package into {.path {dirname(package_dir)}}.",
+        "i" = "The existing package was left unchanged."
+      ),
+      call = call
     )
   }
 
-  unlink(backup, recursive = TRUE, force = TRUE)
+  suppressWarnings(unlink(backup, recursive = TRUE, force = TRUE))
   invisible(package_dir)
 }

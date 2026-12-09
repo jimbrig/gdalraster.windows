@@ -38,6 +38,22 @@
 #' @keywords internal
 .stale_runtime_suffix <- ".stale-"
 
+#' Suffix marking sibling directories that hold moved-aside package trees
+#' still mapped into one or more processes (same marker as runtimes)
+#' @noRd
+#' @keywords internal
+.stale_package_suffix <- .stale_runtime_suffix
+
+#' R process image names scanned for foreign package DLL holders (Windows)
+#' @noRd
+#' @keywords internal
+.r_process_dll_names <- c(
+  "Rterm.exe",
+  "Rgui.exe",
+  "rsession.exe",
+  "Rscript.exe"
+)
+
 # runtime dll naming --------------------------------------------------------
 
 #' Regex matching the top-level GDAL runtime DLL (SONAME discovered by glob,
