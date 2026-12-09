@@ -1,4 +1,4 @@
-# gdalraster.windows 0.5.1
+# gdalraster.windows 0.5.2
 
 ## Package updates
 
@@ -13,6 +13,8 @@
 - `gdal_verify()` captures fresh-process output in memory instead of temp
   `.out`/`.err` files, avoiding intermittent Windows "Permission denied" reads
   after antivirus or handle-release races.
+
+# gdalraster.windows 0.5.1
 
 ## GDAL runtime bundle
 

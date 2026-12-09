@@ -174,7 +174,7 @@ cli_inform_replace_lock_plan <- function(package_dir) {
     ))
   }
   cli::cli_inform(c(
-    "i" = "Replacement uses rename-aside on Windows; you do not need to re-run setup after success unless verification fails — restart sessions that should pick up the new build."
+    "i" = "Replacement uses rename-aside on Windows; you do not need to re-run setup after success unless verification fails -- restart sessions that should pick up the new build."
   ))
   invisible(status)
 }
