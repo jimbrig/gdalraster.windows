@@ -38,8 +38,8 @@ on:
         description: 'GDAL git tag to build (e.g. v3.13.1)'
         required: true
         # current bundle baseline — keep in sync with env.GDAL_VERSION below
-        # and the "Latest GDAL runtime release" line in README.md
-        default: 'v3.13.2'
+        # and the offline local_zip example in README.md
+        default: 'v3.13.3'
       force_rebuild_gdal:
         description: 'Force full GDAL rebuild, ignoring cache'
         required: false
@@ -69,7 +69,7 @@ permissions:
 # Centralise defaults for manual runs.
 # keep the fallback in sync with the gdal_version input default above
 env:
-  GDAL_VERSION: ${{ github.event.inputs.gdal_version || 'v3.13.2' }}
+  GDAL_VERSION: ${{ github.event.inputs.gdal_version || 'v3.13.3' }}
   ARROW_VERSION: '25.0.0'
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -217,6 +217,7 @@ jobs:
           install: >-
             git
             make
+            patch
             mingw-w64-ucrt-x86_64-toolchain
             mingw-w64-ucrt-x86_64-cmake
             mingw-w64-ucrt-x86_64-ninja
@@ -264,7 +265,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: gdal-bundle
-          key: gdal-bundle-${{ steps.names.outputs.gdal_ver }}-arrow-${{ env.ARROW_VERSION }}-${{ runner.os }}-${{ hashFiles('tools/build_arrow.sh', 'tools/build_gdal.sh', 'tools/collect_dlls.sh', 'tools/patches/gdal-static-target-cycles.patch') }}
+          key: gdal-bundle-${{ steps.names.outputs.gdal_ver }}-arrow-${{ env.ARROW_VERSION }}-${{ runner.os }}-${{ hashFiles('tools/build_arrow.sh', 'tools/build_gdal.sh', 'tools/collect_dlls.sh', 'tools/patches/gdal-static-target-cycles.patch', 'tools/patches/arrow-boost-locale-cmake45.patch', 'tools/patches/boost-locale-source-group.patch') }}
 
       - name: Restore static Arrow build cache
         id: arrow-cache-restore
@@ -272,7 +273,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: arrow-install
-          key: arrow-static-${{ env.ARROW_VERSION }}-${{ runner.os }}-${{ hashFiles('tools/build_arrow.sh') }}
+          key: arrow-static-${{ env.ARROW_VERSION }}-${{ runner.os }}-${{ hashFiles('tools/build_arrow.sh', 'tools/patches/arrow-boost-locale-cmake45.patch', 'tools/patches/boost-locale-source-group.patch') }}
 
       # ── 4. Build static Arrow and GDAL from source ────────────────────────
       - name: Build static Apache Arrow
@@ -289,7 +290,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: arrow-install
-          key: arrow-static-${{ env.ARROW_VERSION }}-${{ runner.os }}-${{ hashFiles('tools/build_arrow.sh') }}
+          key: arrow-static-${{ env.ARROW_VERSION }}-${{ runner.os }}-${{ hashFiles('tools/build_arrow.sh', 'tools/patches/arrow-boost-locale-cmake45.patch', 'tools/patches/boost-locale-source-group.patch') }}
 
       - name: Build GDAL from source
         id: build-gdal
@@ -319,7 +320,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: gdal-bundle
-          key: gdal-bundle-${{ steps.names.outputs.gdal_ver }}-arrow-${{ env.ARROW_VERSION }}-${{ runner.os }}-${{ hashFiles('tools/build_arrow.sh', 'tools/build_gdal.sh', 'tools/collect_dlls.sh', 'tools/patches/gdal-static-target-cycles.patch') }}
+          key: gdal-bundle-${{ steps.names.outputs.gdal_ver }}-arrow-${{ env.ARROW_VERSION }}-${{ runner.os }}-${{ hashFiles('tools/build_arrow.sh', 'tools/build_gdal.sh', 'tools/collect_dlls.sh', 'tools/patches/gdal-static-target-cycles.patch', 'tools/patches/arrow-boost-locale-cmake45.patch', 'tools/patches/boost-locale-source-group.patch') }}
 
       # ── 7. Verify bundle integrity ────────────────────────────────────────
       # Asserts all bundle contract pieces consumed by gdalraster.windows:

@@ -1,3 +1,11 @@
+# gdalraster.windows 0.5.1
+
+## GDAL runtime bundle
+
+- Baseline runtime is now GDAL **v3.13.3** (`gdal-v3.13.3`).
+- Static Arrow builds apply the Boost.Locale `source_group` backport used by
+  Apache Arrow (#55749) so configure succeeds on MSYS2 CMake >= 4.5.
+
 # gdalraster.windows 0.5.0
 
 ## Breaking changes

@@ -43,6 +43,36 @@ fi
 
 rm -rf "${SRC_DIR}/cpp/build" "${ARROW_INSTALL_DIR}"
 
+# MSYS2 now ships CMake >= 4.5, which rejects Boost.Locale's source_group(TREE)
+# call for include/boost/locale.hpp (sibling of include/boost/locale/). Arrow
+# 25/26 still pin Boost releases without boostorg/locale#273, so backport the
+# same patch Arrow applied in apache/arrow#55749 before configuring.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BOOST_LOCALE_PATCH="${SCRIPT_DIR}/patches/boost-locale-source-group.patch"
+ARROW_TOOLCHAIN_PATCH="${SCRIPT_DIR}/patches/arrow-boost-locale-cmake45.patch"
+if [[ ! -f "${BOOST_LOCALE_PATCH}" ]]; then
+    echo "FATAL: missing Boost.Locale CMake 4.5 patch: ${BOOST_LOCALE_PATCH}"
+    exit 1
+fi
+if [[ ! -f "${ARROW_TOOLCHAIN_PATCH}" ]]; then
+    echo "FATAL: missing Arrow toolchain patch: ${ARROW_TOOLCHAIN_PATCH}"
+    exit 1
+fi
+if ! command -v patch >/dev/null 2>&1; then
+    echo "FATAL: patch(1) is required to apply the Boost.Locale CMake 4.5 fix"
+    exit 1
+fi
+
+cp "${BOOST_LOCALE_PATCH}" \
+    "${SRC_DIR}/cpp/cmake_modules/boost-locale-source-group.patch"
+if grep -q 'boost-locale-source-group.patch' \
+    "${SRC_DIR}/cpp/cmake_modules/ThirdpartyToolchain.cmake"; then
+    echo ">>> Arrow ThirdpartyToolchain already wires Boost.Locale patch"
+else
+    echo ">>> Patching Arrow ThirdpartyToolchain for Boost.Locale / CMake 4.5"
+    patch -d "${SRC_DIR}" -p1 < "${ARROW_TOOLCHAIN_PATCH}"
+fi
+
 # Arrow's bundled dependency mode produces libarrow_bundled_dependencies.a for
 # Thrift/snappy/brotli/etc. zlib stays a MSYS2 static archive (avoids Arrow's
 # MinGW bundled-zlib naming bug). lz4/zstd use the same MSYS2 *shared* import
