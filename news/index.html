@@ -44,6 +44,7 @@
 <h3 id="gdal-runtime-bundle-0-5-1">GDAL runtime bundle<a class="anchor" aria-label="anchor" href="#gdal-runtime-bundle-0-5-1"></a></h3>
 <ul><li>Baseline runtime is now GDAL <strong>v3.13.3</strong> (<code>gdal-v3.13.3</code>).</li>
 <li>Static Arrow builds apply the Boost.Locale <code>source_group</code> backport used by Apache Arrow (<a href="https://github.com/jimbrig/gdalraster.windows/issues/55749" class="external-link">#55749</a>) so configure succeeds on MSYS2 CMake &gt;= 4.5.</li>
+<li>GDAL builds apply the libopencad <code>io.h</code> -&gt; <code>dwg_io.h</code> rename from OSGeo/gdal#15078 so the CAD driver compiles against current MinGW headers.</li>
 </ul></div>
 </div>
     <div class="section level2">

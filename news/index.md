@@ -9,6 +9,9 @@
   used by Apache Arrow
   ([\#55749](https://github.com/jimbrig/gdalraster.windows/issues/55749))
   so configure succeeds on MSYS2 CMake \>= 4.5.
+- GDAL builds apply the libopencad `io.h` -\> `dwg_io.h` rename from
+  OSGeo/gdal#15078 so the CAD driver compiles against current MinGW
+  headers.
 
 ## gdalraster.windows 0.5.0
 
