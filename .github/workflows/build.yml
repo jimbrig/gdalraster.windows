@@ -451,6 +451,7 @@ jobs:
             any::later
             any::gifski
             any::nanoparquet
+            any::RcppInt64
             local::.
 
       - name: Install candidate runtime and build vendored gdalraster
@@ -470,6 +471,7 @@ jobs:
           gdalraster.windows::gdal_build_gdalraster(
             gdal_home = Sys.getenv("GDAL_TLS_HOME"),
             lib = Sys.getenv("GDALRASTER_TLS_LIB"),
+            upgrade = TRUE,
             force = TRUE,
             enable_python = TRUE
           )
