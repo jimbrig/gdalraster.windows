@@ -103,6 +103,22 @@ else
     exit 1
 fi
 
+# GDAL#15077/#15078: libopencad's dwg/io.h shadows MinGW's <io.h> once it is
+# on the include path (current UCRT64 headers pull io.h from sys/stat.h).
+# v3.13.3 predates the upstream rename; apply it when still present.
+GDAL_OPENCAD_IO_PATCH="${SCRIPT_DIR}/patches/gdal-opencad-io-mingw.patch"
+if [[ -f "${SRC_DIR}/ogr/ogrsf_frmts/cad/libopencad/dwg/io.h" ]]; then
+    if git apply --check "${GDAL_OPENCAD_IO_PATCH}"; then
+        echo ">>> Applying libopencad io.h -> dwg_io.h rename (GDAL#15078)"
+        git apply "${GDAL_OPENCAD_IO_PATCH}"
+    else
+        echo "FATAL: GDAL libopencad MinGW io.h rename does not apply to ${GDAL_VER}"
+        exit 1
+    fi
+elif [[ -f "${SRC_DIR}/ogr/ogrsf_frmts/cad/libopencad/dwg/dwg_io.h" ]]; then
+    echo ">>> libopencad dwg_io.h rename already present"
+fi
+
 # Clean any previous build tree
 rm -rf build
 

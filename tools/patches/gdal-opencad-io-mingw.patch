@@ -1,0 +1,77 @@
+From 51b878157a0c8647185854fdb6388ef81c1d9b56 Mon Sep 17 00:00:00 2001
+From: Even Rouault <even.rouault@spatialys.com>
+Date: Sat, 22 Aug 2026 14:45:00 +0200
+Subject: [PATCH] libopencad: rename io.h to avoid conflict with header from
+ mingw compiler
+
+Since the update to mingw-w64-x86_64-headers-14.0.0.r302.gd7f3c5201-1
+the build fails with:
+
+```
+In file included from D:/a/_temp/msys64/mingw64/include/sys/stat.h:14,
+                 from D:/a/_temp/msys64/mingw64/include/wchar.h:19,
+                 from D:/a/_temp/msys64/mingw64/include/c++/16.2.0/cwchar:49,
+                 from D:/a/_temp/msys64/mingw64/include/c++/16.2.0/bits/postypes.h:42,
+                 from D:/a/_temp/msys64/mingw64/include/c++/16.2.0/bits/char_traits.h:44,
+                 from D:/a/_temp/msys64/mingw64/include/c++/16.2.0/string:45,
+                 from ..\..\..\..\..\ogr\ogrsf_frmts\cad\libopencad/cadheader.h:20,
+                 from ..\..\..\..\..\ogr\ogrsf_frmts\cad\libopencad/cadobjects.h:19,
+                 from ..\..\..\..\..\ogr\ogrsf_frmts\cad\libopencad/cadgeometry.h:18,
+                 from ..\..\..\..\..\ogr\ogrsf_frmts\cad\libopencad\dwg\r2000.cpp:15:
+..\..\..\..\..\ogr\ogrsf_frmts\cad\libopencad\dwg/io.h:147:5: error: 'CADHandle' does not name a type
+  147 |     CADHandle ReadHANDLE();
+```
+
+This is due to a confusion between io.h from the compiler header with
+the one from libopencad
+---
+ ogr/ogrsf_frmts/cad/libopencad/cadheader.cpp          | 2 +-
+ ogr/ogrsf_frmts/cad/libopencad/dwg/{io.h => dwg_io.h} | 0
+ ogr/ogrsf_frmts/cad/libopencad/dwg/io.cpp             | 2 +-
+ ogr/ogrsf_frmts/cad/libopencad/dwg/r2000.h            | 2 +-
+ 4 files changed, 3 insertions(+), 3 deletions(-)
+ rename ogr/ogrsf_frmts/cad/libopencad/dwg/{io.h => dwg_io.h} (100%)
+
+diff --git a/ogr/ogrsf_frmts/cad/libopencad/cadheader.cpp b/ogr/ogrsf_frmts/cad/libopencad/cadheader.cpp
+index 6bbbb1a3091e..0eae6c605844 100644
+--- a/ogr/ogrsf_frmts/cad/libopencad/cadheader.cpp
++++ b/ogr/ogrsf_frmts/cad/libopencad/cadheader.cpp
+@@ -17,7 +17,7 @@
+ #include "cpl_safemaths.hpp"
+ #include "cadheader.h"
+ #include "opencad_api.h"
+-#include "dwg/io.h"
++#include "dwg/dwg_io.h"
+ 
+ #include <cstring>
+ #include <iostream>
+diff --git a/ogr/ogrsf_frmts/cad/libopencad/dwg/io.h b/ogr/ogrsf_frmts/cad/libopencad/dwg/dwg_io.h
+similarity index 100%
+rename from ogr/ogrsf_frmts/cad/libopencad/dwg/io.h
+rename to ogr/ogrsf_frmts/cad/libopencad/dwg/dwg_io.h
+diff --git a/ogr/ogrsf_frmts/cad/libopencad/dwg/io.cpp b/ogr/ogrsf_frmts/cad/libopencad/dwg/io.cpp
+index ddf838c4f5e5..554e1d0b9bd0 100644
+--- a/ogr/ogrsf_frmts/cad/libopencad/dwg/io.cpp
++++ b/ogr/ogrsf_frmts/cad/libopencad/dwg/io.cpp
+@@ -12,7 +12,7 @@
+  *
+   * SPDX-License-Identifier: MIT
+  *******************************************************************************/
+-#include "io.h"
++#include "dwg_io.h"
+ 
+ #include <iostream>
+ #include <cstdint>
+diff --git a/ogr/ogrsf_frmts/cad/libopencad/dwg/r2000.h b/ogr/ogrsf_frmts/cad/libopencad/dwg/r2000.h
+index 823883715289..e720e943b171 100644
+--- a/ogr/ogrsf_frmts/cad/libopencad/dwg/r2000.h
++++ b/ogr/ogrsf_frmts/cad/libopencad/dwg/r2000.h
+@@ -16,7 +16,7 @@
+ #define DWG_R2000_H_H
+ 
+ #include "cadfile.h"
+-#include "io.h"
++#include "dwg_io.h"
+ 
+ struct SectionLocatorRecord
+ {

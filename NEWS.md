@@ -5,6 +5,8 @@
 - Baseline runtime is now GDAL **v3.13.3** (`gdal-v3.13.3`).
 - Static Arrow builds apply the Boost.Locale `source_group` backport used by
   Apache Arrow (#55749) so configure succeeds on MSYS2 CMake >= 4.5.
+- GDAL builds apply the libopencad `io.h` -> `dwg_io.h` rename from
+  OSGeo/gdal#15078 so the CAD driver compiles against current MinGW headers.
 
 # gdalraster.windows 0.5.0
 
