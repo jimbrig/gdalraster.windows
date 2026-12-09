@@ -136,15 +136,16 @@ python_is_ready <- function(package_dir) {
 #' @noRd
 run_fresh_rscript <- function(code) {
   script <- tempfile("gdal-verify-", fileext = ".R")
-  stdout <- tempfile("gdal-verify-", fileext = ".out")
-  stderr <- tempfile("gdal-verify-", fileext = ".err")
+  withr::defer(unlink(script, force = TRUE))
   writeLines(code, script, useBytes = TRUE)
   rscript <- file.path(R.home("bin"), "Rscript.exe")
   if (!file.exists(rscript)) {
     rscript <- Sys.which("Rscript")
   }
 
-  status <- withr::with_envvar(
+  # capture in-memory: writing stdout/stderr to temp files then reading them
+  # races with antivirus / handle release on windows ("permission denied")
+  output <- withr::with_envvar(
     c(
       GDAL_DATA = NA,
       PROJ_DATA = NA,
@@ -155,14 +156,17 @@ run_fresh_rscript <- function(code) {
     system2(
       rscript,
       args = c("--vanilla", shQuote(script)),
-      stdout = stdout,
-      stderr = stderr,
+      stdout = TRUE,
+      stderr = TRUE,
       wait = TRUE
     )
   )
-  output <- c(
-    if (file.exists(stdout)) readLines(stdout, warn = FALSE) else character(),
-    if (file.exists(stderr)) readLines(stderr, warn = FALSE) else character()
-  )
+  status <- attr(output, "status")
+  if (is.null(status)) {
+    status <- 0L
+  }
+  if (!is.character(output)) {
+    output <- character()
+  }
   list(status = as.integer(status), output = output)
 }

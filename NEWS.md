@@ -1,5 +1,19 @@
 # gdalraster.windows 0.5.1
 
+## Package updates
+
+- Rebuilding `gdalraster` no longer aborts when the namespace is loaded in the
+  current session. Replacement uses rename-aside on Windows, as before.
+- `gdal_setup()` and `gdal_build_gdalraster()` report this-session locks and,
+  when the optional `ps` package is installed, list other R sessions that still
+  map vendored package DLLs. After a successful replace, restart guidance is
+  shown instead of failing early after a long build.
+- Stale moved-aside package directories use the same `.stale-` suffix pattern
+  as GDAL runtimes and are cleaned opportunistically when replacement runs.
+- `gdal_verify()` captures fresh-process output in memory instead of temp
+  `.out`/`.err` files, avoiding intermittent Windows "Permission denied" reads
+  after antivirus or handle-release races.
+
 ## GDAL runtime bundle
 
 - Baseline runtime is now GDAL **v3.13.3** (`gdal-v3.13.3`).

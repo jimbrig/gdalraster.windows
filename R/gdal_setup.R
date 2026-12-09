@@ -63,6 +63,11 @@ gdal_setup <- function(
     "4" = "{if (verify) 'Run' else 'Skip'} fresh-process verification"
   ))
 
+  package_dir <- file.path(lib, "gdalraster")
+  if (isTRUE(build_package) && dir.exists(package_dir)) {
+    cli_inform_replace_lock_plan(package_dir)
+  }
+
   if (rlang::is_interactive()) {
     proceed <- utils::askYesNo("Proceed with this setup plan?", default = TRUE)
     if (!isTRUE(proceed)) {

@@ -25,6 +25,7 @@ Imports:
 Suggests:
     gdalraster,
     knitr,
+    ps,
     quarto,
     testthat (>= 3.0.0)
 VignetteBuilder:

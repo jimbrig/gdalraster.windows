@@ -35,7 +35,10 @@ testthat::test_that("package replacement is staged and removes its backup", {
   testthat::expect_identical(readLines(file.path(target, "marker")), "new")
   testthat::expect_false(dir.exists(staged))
   testthat::expect_length(
-    list.files(dirname(target), pattern = "\\.previous-"),
+    list.files(
+      dirname(target),
+      pattern = paste0("\\", gdalraster.windows:::.stale_package_suffix)
+    ),
     0L
   )
 })
