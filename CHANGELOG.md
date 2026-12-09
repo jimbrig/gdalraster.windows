@@ -8,6 +8,9 @@
 
 ## Bug Fixes
 
+- Apply GDAL libopencad MinGW io.h rename
+  ([8d10732](https://github.com/jimbrig/gdalraster.windows/commit/8d107327eb9582c551f8d7c55a2acc33cea68138)) -
+  (Jimmy Briggs)
 - Unblock GDAL 3.13.3 builds on CMake 4.5
   ([7e7e622](https://github.com/jimbrig/gdalraster.windows/commit/7e7e62275ee52a5e2f2583d1335fe6b45fe61167)) -
   (Jimmy Briggs)
