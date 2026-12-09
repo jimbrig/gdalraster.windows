@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">gdalraster.windows</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,9 +35,21 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/jimbrig/gdalraster.windows/blob/v0.5.1/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/jimbrig/gdalraster.windows/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.5.2" id="gdalrasterwindows-052">gdalraster.windows 0.5.2<a class="anchor" aria-label="anchor" href="#gdalrasterwindows-052"></a></h2>
+<div class="section level3">
+<h3 id="package-updates-0-5-2">Package updates<a class="anchor" aria-label="anchor" href="#package-updates-0-5-2"></a></h3>
+<ul><li>Rebuilding <code>gdalraster</code> no longer aborts when the namespace is loaded in the current session. Replacement uses rename-aside on Windows, as before.</li>
+<li>
+<code><a href="../reference/gdal_setup.html">gdal_setup()</a></code> and <code><a href="../reference/gdal_build_gdalraster.html">gdal_build_gdalraster()</a></code> report this-session locks and, when the optional <code>ps</code> package is installed, list other R sessions that still map vendored package DLLs. After a successful replace, restart guidance is shown instead of failing early after a long build.</li>
+<li>Stale moved-aside package directories use the same <code>.stale-</code> suffix pattern as GDAL runtimes and are cleaned opportunistically when replacement runs.</li>
+<li>
+<code><a href="../reference/gdal_verify.html">gdal_verify()</a></code> captures fresh-process output in memory instead of temp <code>.out</code>/<code>.err</code> files, avoiding intermittent Windows “Permission denied” reads after antivirus or handle-release races.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.1" id="gdalrasterwindows-051">gdalraster.windows 0.5.1<a class="anchor" aria-label="anchor" href="#gdalrasterwindows-051"></a></h2>
 <div class="section level3">

@@ -1,5 +1,27 @@
 # Changelog
 
+## gdalraster.windows 0.5.2
+
+### Package updates
+
+- Rebuilding `gdalraster` no longer aborts when the namespace is loaded
+  in the current session. Replacement uses rename-aside on Windows, as
+  before.
+- [`gdal_setup()`](https://docs.jimbrig.com/gdalraster.windows/reference/gdal_setup.md)
+  and
+  [`gdal_build_gdalraster()`](https://docs.jimbrig.com/gdalraster.windows/reference/gdal_build_gdalraster.md)
+  report this-session locks and, when the optional `ps` package is
+  installed, list other R sessions that still map vendored package DLLs.
+  After a successful replace, restart guidance is shown instead of
+  failing early after a long build.
+- Stale moved-aside package directories use the same `.stale-` suffix
+  pattern as GDAL runtimes and are cleaned opportunistically when
+  replacement runs.
+- [`gdal_verify()`](https://docs.jimbrig.com/gdalraster.windows/reference/gdal_verify.md)
+  captures fresh-process output in memory instead of temp `.out`/`.err`
+  files, avoiding intermittent Windows “Permission denied” reads after
+  antivirus or handle-release races.
+
 ## gdalraster.windows 0.5.1
 
 ### GDAL runtime bundle
