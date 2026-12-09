@@ -6,6 +6,12 @@
 
 ## [Unreleased]
 
+## Bug Fixes
+
+- Unblock GDAL 3.13.3 builds on CMake 4.5 ([7e7e622](https://github.com/jimbrig/gdalraster.windows/commit/7e7e62275ee52a5e2f2583d1335fe6b45fe61167))  - (Jimmy Briggs)
+
+## [0.5.0](https://github.com/jimbrig/gdalraster.windows/compare/v0.4.0...v0.5.0)- (2026-08-18)
+
 ## Features
 
 - Default porcelain to the user library for 0.5.0 ([8c2ea1e](https://github.com/jimbrig/gdalraster.windows/commit/8c2ea1e5cf8e0d5b384da75239cacb3c2265ece6))  - (Jimmy Briggs)
