@@ -57,7 +57,7 @@ Verification runs in fresh processes and checks:
 ``` r
 
 gdalraster.windows::gdal_setup(
-  local_zip = "C:/Downloads/gdal-bundle-v3.13.2-windows-x64.zip"
+  local_zip = "C:/Downloads/gdal-bundle-v3.13.3-windows-x64.zip"
 )
 ```
 
