@@ -4,6 +4,12 @@
 [Keep a Changelog](http://keepachangelog.com/) and this project adheres to
 [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+## Features
+
+- **design:** Plan self-contained gdalraster redesign and architecture overhaul ([771c06e](https://github.com/jimbrig/gdalraster.windows/commit/771c06e76c261d51c6d31e3e8b9118c628e8731e))  - (Jimmy Briggs)
+
 ## [0.5.1](https://github.com/jimbrig/gdalraster.windows/compare/v0.5.0...v0.5.1)- (2026-12-09)
 
 ## Bug Fixes
