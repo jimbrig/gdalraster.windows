@@ -106,7 +106,7 @@ Download a bundle release asset on a connected machine, transfer it, then use:
 ```{r}
 #| eval: false
 gdalraster.windows::gdal_setup(
-  local_zip = "C:/Downloads/gdal-bundle-v3.13.2-windows-x64.zip"
+  local_zip = "C:/Downloads/gdal-ucrt64-v3.13.4-windows-x64.zip"
 )
 ```
 

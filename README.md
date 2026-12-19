@@ -14,6 +14,9 @@ The installed `gdalraster` vendors GDAL and dependency DLLs, matching GDAL/PROJ
 data, and `osgeo_utils`. Later sessions require no activation helper,
 `.Rprofile` hook, `PATH` edit, or GDAL environment variables.
 
+Latest GDAL runtime release:
+[gdal-v3.13.4](https://github.com/jimbrig/gdalraster.windows/releases/tag/gdal-v3.13.4)
+
 ## Requirements
 
 - Windows with R.
@@ -59,7 +62,7 @@ Verification runs in fresh processes and checks:
 
 ```r
 gdalraster.windows::gdal_setup(
-  local_zip = "C:/Downloads/gdal-bundle-v3.13.3-windows-x64.zip"
+  local_zip = "C:/Downloads/gdal-ucrt64-v3.13.4-windows-x64.zip"
 )
 ```
 

@@ -1,12 +1,12 @@
-# non-interactive local verification for 0.5.0 + gdal-v3.13.2
+# non-interactive local verification for 0.5.3 + gdal-v3.13.4
 options(warn = 1)
 stopifnot(!interactive())
 
 library(gdalraster.windows)
 
-cat("== gdal_setup(tag=gdal-v3.13.2) ==\n")
+cat("== gdal_setup(tag=gdal-v3.13.4) ==\n")
 gdal_setup(
-  tag = "gdal-v3.13.2",
+  tag = "gdal-v3.13.4",
   force = TRUE,
   update = TRUE,
   verify = TRUE
@@ -23,7 +23,7 @@ writeLines(
     "library(gdalraster)",
     "ver <- gdalraster::gdal_version()[[1]]",
     "cat('GDAL:', ver, '\n')",
-    "stopifnot(grepl('3\\\\.13\\\\.2', ver))",
+    "stopifnot(grepl('3\\\\.13\\\\.4', ver))",
     "algs <- gdalraster::gdal_global_reg_names()",
     "cat('algorithms:', length(algs), '\n')",
     "stopifnot(length(algs) > 0L)",
