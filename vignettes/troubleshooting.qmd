@@ -123,7 +123,7 @@ Transfer a published bundle zip and pass it directly:
 ```{r}
 #| eval: false
 gdalraster.windows::gdal_setup(
-  local_zip = "C:/Downloads/gdal-bundle-v3.13.2-windows-x64.zip"
+  local_zip = "C:/Downloads/gdal-ucrt64-v3.13.4-windows-x64.zip"
 )
 ```
 

@@ -1,3 +1,9 @@
+# gdalraster.windows 0.5.3
+
+## GDAL runtime bundle
+
+- Baseline runtime is now GDAL **v3.13.4** (`gdal-v3.13.4`).
+
 # gdalraster.windows 0.5.2
 
 ## Package updates
